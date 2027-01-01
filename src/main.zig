@@ -4,12 +4,8 @@ const Io = std.Io;
 const zig_file = @import("zig_file");
 
 pub fn main(init: std.process.Init) !void {
-    const file = try Io.Dir.cwd().openFile(
-        init.io, 
-        "test.txt", 
-        .{ .mode = .write_only }
-    );
+    const file = try Io.Dir.cwd().openFile(init.io, "test.txt", .{ .mode = .write_only });
+    defer file.close(init.io);
 
     try file.writeStreamingAll(init.io, "Hello World!");
-    defer file.close(init.io);
 }
